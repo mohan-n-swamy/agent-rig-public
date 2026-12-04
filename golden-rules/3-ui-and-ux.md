@@ -27,7 +27,7 @@ Mechanically, there are **two kinds of Claude Design project, and they are not i
 
 | Kind | What it is | Examples |
 |---|---|---|
-| **Kit** | The design *system*: tokens, type ladder, components, rules. Long-lived, few, changed deliberately. | `NorthstarOps design system` (`7cbced05…`) · knowledge_garden style (`8afb6df4…`) |
+| **Kit** | The design *system*: tokens, type ladder, components, rules. Long-lived, few, changed deliberately. | a work design system · a personal style kit |
 | **Surface** | One product's screens, generated **inheriting** a kit. Dated, per-product, many. | `cpo redesign` · `SupplyShift — ORG Redesign` · `ServiceHub-pm screens` · `lms design v3` |
 
 A product's screens get **their own dated surface project** (named per U1a), inheriting the kit rather than re-describing it. Piling every product's screens into a kit project turns the design system into a junk drawer and makes the kit unsafe to change, because you can no longer tell what a token edit would break.
@@ -70,11 +70,11 @@ Check: every design pack names **both** — the kit it inherits, and the dated s
 
 ## Changelog
 
-- 2026-08-21 — created. U1 stated by Mohan ("all designs have to be through Claude Design, absolutely no hand rolling"). U4/U5/U6/U7/U8 stated as the ITAM UI core principles. U2 seeded from the knowledge_garden-style golden rules.
-- 2026-08-21 — U0 added: two kits, routed by audience — KnowledgeGarden design kit for Mohan's own surfaces, NorthstarOps kit for official ORG work, both named with their Claude Design project ids. U2 expanded from the Claude Design rendering of the knowledge_garden-style golden rules, which carried clauses the vault mirror did not: colour collisions as bugs, the single Z-path, light as an override never a mode, per-metric trend direction, the ladder applying to images and glyphs, and the mascot-pose semantics plus the illo-skill-only rule for new pieces.
-- 2026-10-31 — U0: company-login copies of both kits recorded (`08687d5a…` ORG, `ea9852b0…` KnowledgeGarden), copied from the personal projects at Mohan's request. Not copied: `CLAUDE.md` (Claude Design blocks it), template thumbnails, and files over the 256 KiB read cap.
+- 2026-08-21 — created. U1 stated by Mohan ("all designs have to be through Claude Design, absolutely no hand rolling"). U4/U5/U6/U7/U8 stated as an internal product's UI core principles. U2 seeded from the knowledge_garden-style golden rules.
+- 2026-08-21 — U0 added: two kits, routed by audience — KnowledgeGarden design kit for Mohan's own surfaces, NorthstarOps kit for official ORG work, each named by its Claude Design project. U2 expanded from the Claude Design rendering of the knowledge_garden-style golden rules, which carried clauses the vault mirror did not: colour collisions as bugs, the single Z-path, light as an override never a mode, per-metric trend direction, the ladder applying to images and glyphs, and the mascot-pose semantics plus the illo-skill-only rule for new pieces.
+- 2026-10-31 — U0: company-login copies of both kits recorded (work kit and personal kit), copied from the personal projects at Mohan's request. Not copied: `CLAUDE.md` (Claude Design blocks it), template thumbnails, and files over the 256 KiB read cap.
 - 2026-08-28 — U1f added: the hand-rolling ban applies at every granularity — element, callout, layout, page — stated by Mohan during the FieldSpecialist manual build.
 - 2026-09-28 — U13 added: screenshot QA beside the design pack, with the comparison recorded before claiming UI work complete (Mohan’s held-row 83 decision).
-- 2026-10-23 — U14 added: every dashboard panel downloads as a tight, captioned PNG. Stated by Mohan on the Golden Flow page: "everyone wants to take a panel and share it as an image", "crop tighly around the image", "min white space max out on the image" (voc-control-tower T-26).
+- 2026-10-23 — U14 added: every dashboard panel downloads as a tight, captioned PNG. Stated by Mohan on the Golden Flow page: "everyone wants to take a panel and share it as an image", "crop tighly around the image", "min white space max out on the image".
 
 - 2026-11-28 — U13 tightened: pixel-and-token board fidelity verified via rendered `ui-board-diff` PNGs in `<pack>/.qa/visual/`, enforced by `manuf-qa-stamp.sh` (Mohan).
