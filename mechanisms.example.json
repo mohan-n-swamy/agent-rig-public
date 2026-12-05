@@ -1,0 +1,28 @@
+{
+  "mechanisms": [
+    {
+      "id": "M-01",
+      "name": "Doctrine staged commit gate",
+      "tool": "golden-rules/doctrine-check.sh",
+      "adoption": "git core.hooksPath pre-commit step 2",
+      "inspection": "Non-zero exit blocks commit on secret/float-money/word-state violation",
+      "iteration_cadence": "Weekly Sunday sweep"
+    },
+    {
+      "id": "M-02",
+      "name": "Wrong-account git push firewall",
+      "tool": "wrong-hub-preventer/hooks/pre-push",
+      "adoption": "Symlinked into .git/hooks/pre-push",
+      "inspection": "Fails closed when remote owner not in .allowed-remotes",
+      "iteration_cadence": "On new repo onboarding"
+    },
+    {
+      "id": "M-03",
+      "name": "Multi-agent shared status board",
+      "tool": "board/board-post.sh",
+      "adoption": "Session start/handoff/done rule in AGENTS.md",
+      "inspection": "Append-only UTC log serialized by flock",
+      "iteration_cadence": "Daily triage"
+    }
+  ]
+}
