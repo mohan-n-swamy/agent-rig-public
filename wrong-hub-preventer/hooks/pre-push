@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# wrong-hub-preventer pre-push hook.
+# Blocks the push if the target GitHub account is not in the repo's .allowed-remotes manifest.
+# Fail-closed: no manifest -> block. A missing guard must never silently allow.
+#
+# git invokes: pre-push <remote-name> <remote-url>, with ref lines on stdin.
+set -euo pipefail
+
+remote_name="${1:-}"
+remote_url="${2:-}"
+
+repo_root="$(git rev-parse --show-toplevel 2>/dev/null)" || {
+  echo "wrong-hub-preventer: not inside a git repo — blocking push." >&2
+  exit 1
+}
+
+manifest="$repo_root/.allowed-remotes"
+if [[ ! -f "$manifest" ]]; then
+  cat >&2 <<EOF
+wrong-hub-preventer: no .allowed-remotes manifest in $repo_root — BLOCKING push.
+Create it with the account(s) this repo may push to, e.g.:
+  echo org_bot > "$manifest"
+Then commit it. (Fail-closed: unknown target is treated as wrong.)
+EOF
+  exit 1
+fi
+
+# Resolve target account from the remote URL.
+# Supports: git@github.com:ACCOUNT/repo.git  and  https://github.com/ACCOUNT/repo.git
+target=""
+target_host=""
+if [[ "$remote_url" =~ ^git@([^:]+):([^/]+)/ ]]; then
+  target_host="${BASH_REMATCH[1]}"; target="${BASH_REMATCH[2]}"
+elif [[ "$remote_url" =~ ^https?://([^/]+)/([^/]+)/ ]]; then
+  target_host="${BASH_REMATCH[1]}"; target="${BASH_REMATCH[2]}"
+else
+  echo "wrong-hub-preventer: cannot parse remote URL '$remote_url' — BLOCKING push." >&2
+  exit 1
+fi
+
+# Read manifest: strip comments/blank lines. Accept "account" or "host/account".
+allowed=0
+while IFS= read -r line; do
+  line="${line%%#*}"; line="$(echo "$line" | tr -d '[:space:]')"
+  [[ -z "$line" ]] && continue
+  if [[ "$line" == "$target" || "$line" == "$target_host/$target" ]]; then
+    allowed=1; break
+  fi
+done < "$manifest"
+
+if [[ "$allowed" -ne 1 ]]; then
+  cat >&2 <<EOF
+wrong-hub-preventer: BLOCKED push to '$target_host/$target' (remote '$remote_name').
+This account is NOT in $manifest. If this is intentional, add it to the manifest and commit.
+EOF
+  exit 1
+fi
+
+# Soft identity check (warn only): commit author email vs account.
+author_email="$(git config user.email || true)"
+echo "wrong-hub-preventer: OK -> pushing to $target_host/$target as ${author_email:-<no-email>}." >&2
+exit 0

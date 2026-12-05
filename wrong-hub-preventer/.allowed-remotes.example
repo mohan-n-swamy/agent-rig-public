@@ -1,0 +1,3 @@
+# List allowed GitHub org/user owners for this repository (one per line).
+# Pushes to any other GitHub owner fail closed.
+your-public-github-handle

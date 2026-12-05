@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Install the wrong-hub-preventer pre-push hook into a target repo (or all repos under a root).
+# Symlinks the hook so upstream edits propagate; scaffolds .allowed-remotes if absent.
+set -euo pipefail
+
+SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HOOK_SRC="$SELF_DIR/hooks/pre-push"
+
+install_one() {
+  local repo="$1"
+  local git_dir
+  git_dir="$(git -C "$repo" rev-parse --git-dir 2>/dev/null)" || {
+    echo "skip (not a git repo): $repo" >&2; return 0; }
+  # rev-parse --git-dir may be relative; resolve against repo.
+  [[ "$git_dir" = /* ]] || git_dir="$repo/$git_dir"
+  local hook_dst="$git_dir/hooks/pre-push"
+  mkdir -p "$git_dir/hooks"
+  ln -sf "$HOOK_SRC" "$hook_dst"
+  echo "installed pre-push -> $hook_dst"
+  local manifest
+  manifest="$(git -C "$repo" rev-parse --show-toplevel)/.allowed-remotes"
+  if [[ ! -f "$manifest" ]]; then
+    echo "# wrong-hub-preventer: accounts this repo may push to (one per line)" > "$manifest"
+    echo "# e.g. org_bot   or   github.com/org_bot" >> "$manifest"
+    echo "scaffolded $manifest — EDIT IT before your next push (hook fails closed)."
+  fi
+}
+
+if [[ "${1:-}" == "--all" ]]; then
+  root="${2:-$HOME}"
+  find "$root" -type d -name .git -prune 2>/dev/null | while read -r g; do
+    install_one "$(dirname "$g")"
+  done
+elif [[ -n "${1:-}" ]]; then
+  install_one "$1"
+else
+  echo "usage: install <repo-path> | install --all [root]" >&2
+  exit 1
+fi
